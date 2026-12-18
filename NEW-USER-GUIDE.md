@@ -29,7 +29,7 @@ This is a general-purpose format converter, not a Hyundai-only tool. Validation 
 
 ## 2. Install
 
-You need Python 3.9 or newer, the extracted release folder and a terminal. The converter has no runtime dependencies. For optional reverse engineering, install Ghidra and the appropriate processor support.
+You need Python 3.10 or newer, the extracted release folder and a terminal. The converter has no runtime dependencies. For optional reverse engineering, install Ghidra and the appropriate processor support.
 
 Open a terminal inside the extracted folder containing `pyproject.toml`. Create an isolated Python environment:
 
