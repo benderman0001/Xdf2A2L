@@ -1,6 +1,6 @@
 # Third-Party Notices & Attribution
 
-`xdf2a2l` is an independent project developed by **GKLabs** and is not part of
+`xdf2a2l` is an independent project developed by **GKBitworks** and is not part of
 or affiliated with OpenGK.
 
 External community materials referenced by `xdf2a2l` (not linked, not vendored):

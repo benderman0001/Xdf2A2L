@@ -1,4 +1,4 @@
-// @category GKLabs
+// @category GKBitworks
 // Read-back verification for ImportXdfA2L.
 //
 // Usage (postScript):

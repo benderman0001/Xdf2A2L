@@ -59,7 +59,7 @@ You can also test `ghidra/ImportXdfA2L.java` on `demo_ecu.bin` without a real EC
        -o demo_ecu_ghidra.a2l
    ```
 2. Import `examples/synthetic/demo_ecu.bin` into a scratch Ghidra project as a raw binary at base address `0x80000` (any little-endian processor language works for inspecting the typed data and live-decoded comments).
-3. Run `ghidra/ImportXdfA2L.java` from Ghidra's Script Manager (category `GKLabs`) and select `demo_ecu_ghidra.a2l`.
+3. Run `ghidra/ImportXdfA2L.java` from Ghidra's Script Manager (category `GKBitworks`) and select `demo_ecu_ghidra.a2l`.
 
 ## Regenerating `demo_ecu.bin`
 

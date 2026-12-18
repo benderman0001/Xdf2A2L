@@ -2,7 +2,7 @@
 
 **Convert TunerPro XDF definition files into ASAM MCD-2 MC (ASAP2/A2L) calibration files—with built-in round-trip verification and a research-preserving Ghidra importer.**
 
-Developed by **GKLabs** (an independent open-source project; MIT-licensed; pure Python 3.9+ standard library with zero runtime dependencies).
+Developed by **GKBitworks** (an independent open-source project; MIT-licensed; pure Python 3.9+ standard library with zero runtime dependencies).
 
 Community ECU definitions are commonly maintained as TunerPro `.xdf` files, while professional calibration tools (Vector CANape/ASAP2 Studio, ETAS INCA, MATLAB) and binary reverse-engineering workflows expect ASAM `.a2l`. `xdf2a2l` bridges that gap honestly: it converts every representable construct, verifies its own emitted A2L cell-for-cell against the firmware binary, and itemises every lossy, omitted, or unrepresentable item in a companion report rather than silently guessing or fabricating metadata.
 
@@ -178,4 +178,4 @@ Real-world integration tests in `tests/test_real_world.py` are skipped automatic
 
 Licensed under the **MIT License** — Copyright (c) 2026 **GKLabs** (see [`LICENSE`](LICENSE)).
 
-`xdf2a2l` is an independent GKLabs project and is not part of OpenGK. XDF layout and dialect semantics credit upstream community references—including OpenGK's [`gk-tuner`](https://github.com/OpenGK/gk-tuner) (Apache-2.0) and [`MapPackConverter`](https://github.com/RazAlonn/MapPackConverter) (MIT). See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`docs/SURVEY.md`](docs/SURVEY.md) for full attribution details.
+`xdf2a2l` is an independent GKBitworks project and is not part of OpenGK. XDF layout and dialect semantics credit upstream community references—including OpenGK's [`gk-tuner`](https://github.com/OpenGK/gk-tuner) (Apache-2.0) and [`MapPackConverter`](https://github.com/RazAlonn/MapPackConverter) (MIT). See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`docs/SURVEY.md`](docs/SURVEY.md) for full attribution details.

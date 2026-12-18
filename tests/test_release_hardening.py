@@ -501,14 +501,16 @@ class TestFinalCandidateFixes:
         assert cli_main(["verify", str(xdf), str(a2l), "--bin", str(bp), "--allow-unresolved-axes"]) == 0
         assert cli_main(["verify", str(xdf), str(a2l), "--bin", str(bp), "--no-strict"]) == 0
 
-    def test_gklabs_metadata_and_attribution_independent_of_opengk(self):
+    def test_gkbitworks_metadata_and_attribution_independent_of_opengk(self):
         root = Path(__file__).resolve().parent.parent
         lic = (root / "LICENSE").read_text(encoding="utf-8")
+        # Historical copyright notice preserved across the GKLabs -> GKBitworks
+        # rebrand (2026-12-18): existing notices are not rewritten.
         assert "Copyright (c) 2026 GKLabs" in lic
         assert "OpenGK" not in lic
 
         pyproject = (root / "pyproject.toml").read_text(encoding="utf-8")
-        assert 'authors = [{ name = "GKLabs" }]' in pyproject
+        assert 'authors = [{ name = "GKBitworks" }]' in pyproject
         assert "OpenGK" not in pyproject
 
         notices = (root / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")

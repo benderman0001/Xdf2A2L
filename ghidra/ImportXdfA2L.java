@@ -1,4 +1,4 @@
-// @category GKLabs
+// @category GKBitworks
 // Import a converted xdf2a2l A2L into the open Ghidra program while preserving
 // existing reverse-engineering research.
 //

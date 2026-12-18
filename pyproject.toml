@@ -9,7 +9,7 @@ description = "Convert TunerPro XDF definition files to ASAM MCD-2 MC (ASAP2/A2L
 readme = "README.md"
 requires-python = ">=3.9"
 license = { file = "LICENSE" }
-authors = [{ name = "GKLabs" }]
+authors = [{ name = "GKBitworks" }]
 keywords = ["xdf", "a2l", "asap2", "asam", "ecu", "tunerpro", "calibration", "ecm-tuning"]
 classifiers = [
     "Development Status :: 4 - Beta",

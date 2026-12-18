@@ -92,7 +92,7 @@ xdf2a2l convert examples/synthetic/demo_ecu.xdf \
 
 Import `examples/synthetic/demo_ecu.bin` into a scratch Ghidra project as a raw
 binary at base address `0x80000`, then run `ImportXdfA2L.java` from Script
-Manager (`GKLabs` category) and choose `demo_ecu_ghidra.a2l`.
+Manager (`GKBitworks` category) and choose `demo_ecu_ghidra.a2l`.
 
 ## Usage
 

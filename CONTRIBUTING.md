@@ -8,7 +8,7 @@ Contributions, bug reports, and XDF dialect edge cases are welcome.
   unlicensed third-party code.** When reporting a dialect bug or edge case,
   reduce it to a minimal synthetic `.xdf` snippet (like those in `tests/` or
   `examples/synthetic/`).
-- `xdf2a2l` is MIT-licensed and developed independently by **GKLabs**. Keep the
+- `xdf2a2l` is MIT-licensed and developed independently by **GKBitworks**. Keep the
   core converter dependency-free (Python standard library only) and never vendor
   or import copyleft dependencies such as `pyA2L` into the package itself.
 - Preserve the project's **no-fabrication** principle: if an XDF construct

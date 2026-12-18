@@ -1,6 +1,6 @@
 # xdf2a2l — User Guide
 
-**GKLabs · Version 0.1.0**
+**GKBitworks · Version 0.1.0**
 
 ## 1. What does it do?
 
@@ -29,7 +29,7 @@ This is a general-purpose format converter, not a Hyundai-only tool. Validation 
 
 ## 2. Install
 
-You need Python 3.10 or newer, the extracted release folder and a terminal. The converter has no runtime dependencies. For optional reverse engineering, install Ghidra and the appropriate processor support.
+You need Python 3.9 or newer, the extracted release folder and a terminal. The converter has no runtime dependencies. For optional reverse engineering, install Ghidra and the appropriate processor support.
 
 Open a terminal inside the extracted folder containing `pyproject.toml`. Create an isolated Python environment:
 
@@ -127,12 +127,12 @@ For example, file offset `0x810E` becomes Ghidra address `0x8810E`. The address 
 4. Before finishing the import, open **Options**. Set the base address to match the A2L and the firmware memory mapping. For the simple example above, enter `80000` in the hexadecimal field, file offset `0`, and the full BIN length.
 5. Confirm the loaded memory range. Open the program. Automatic analysis can be declined for a first calibration-only demonstration; proper disassembly is necessary for later code-reference research.
 
-### B. Add the GKLabs scripts
+### B. Add the GKBitworks scripts
 
 1. In the CodeBrowser, open **Window → Script Manager**.
 2. Find the toolbar action **Manage Script Directories** (hover over icons for tooltips).
 3. Add the `ghidra/` directory inside the extracted release.
-4. Locate `ImportXdfA2L.java` under the GKLabs category.
+4. Locate `ImportXdfA2L.java` under the GKBitworks category.
 5. Select it and click Run.
 6. Choose the newly generated `car-ghidra.a2l`.
 7. When asked whether to preserve existing user-defined data, choose **Yes**.
@@ -235,4 +235,4 @@ Useful verification options: `--bin` (required), `--address-base`, `--report`, `
 
 For script arguments, manual flag handling and additional limitations, see the package's `ghidra/README.md`, `docs/FLAGS.md` and main README.
 
-**GKLabs — independent ECU research tooling.** See the release LICENSE and THIRD_PARTY_NOTICES for licensing and attribution.
+**GKBitworks — independent ECU research tooling.** See the release LICENSE and THIRD_PARTY_NOTICES for licensing and attribution.

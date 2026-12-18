@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <XDFFORMAT version="1.80">
   <XDFHEADER>
-    <deftitle>Synthetic Demo ECU (GKLabs xdf2a2l)</deftitle>
+    <deftitle>Synthetic Demo ECU (GKBitworks xdf2a2l)</deftitle>
     <description>Self-contained synthetic XDF demonstrating scalars, curves, 2-D maps, shared type=3 axes, INDEX_DECR negative-stride axes, text-label axes, categories, and patches without proprietary firmware.</description>
-    <author>GKLabs</author>
+    <author>GKBitworks</author>
     <BASEOFFSET offset="0" subtract="0" />
     <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x400" />
     <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="1" signed="0" lsbfirst="0" float="0" />
