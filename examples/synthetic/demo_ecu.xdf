@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<XDFFORMAT version="1.80">
+  <XDFHEADER>
+    <deftitle>Synthetic Demo ECU (GKLabs xdf2a2l)</deftitle>
+    <description>Self-contained synthetic XDF demonstrating scalars, curves, 2-D maps, shared type=3 axes, INDEX_DECR negative-stride axes, text-label axes, categories, and patches without proprietary firmware.</description>
+    <author>GKLabs</author>
+    <BASEOFFSET offset="0" subtract="0" />
+    <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x400" />
+    <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="1" signed="0" lsbfirst="0" float="0" />
+    <CATEGORY index="0x0" name="Fuel" />
+    <CATEGORY index="0x1" name="Ignition" />
+    <CATEGORY index="0x2" name="Limits" />
+  </XDFHEADER>
+
+  <XDFCONSTANT uniqueid="0x10">
+    <title>Rev Limiter</title>
+    <description>Hard fuel-cut RPM threshold.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0x0020" mmedelementsizebits="16" mmedtypeflags="0x02" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <min>0.0</min>
+    <max>8000.0</max>
+    <MATH equation="X*0.25"><VAR id="X" /></MATH>
+  </XDFCONSTANT>
+
+  <XDFTABLE uniqueid="0x20" flags="0x0">
+    <title>Warmup Enrichment</title>
+    <description>Cold-start fuel enrichment vs. coolant temperature.</description>
+    <CATEGORYMEM index="0" category="1" />
+    <XDFAXIS id="x">
+      <EMBEDDEDDATA mmedaddress="0x0040" mmedelementsizebits="8" />
+      <units>degC</units>
+      <indexcount>4</indexcount>
+      <min>-40.0</min>
+      <max>140.0</max>
+      <MATH equation="X-40"><VAR id="X" /></MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x0050" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" />
+      <units>%</units>
+      <min>0.0</min>
+      <max>100.0</max>
+      <MATH equation="X*0.5"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x100" flags="0x0">
+    <title>RPM Axis 4pt</title>
+    <description>Shared 4-point RPM breakpoint vector referenced by 2-D maps.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <XDFAXIS id="x">
+      <indexcount>4</indexcount>
+      <units>idx</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x0080" mmedelementsizebits="16" mmedtypeflags="0x02" mmedrowcount="1" mmedcolcount="4" />
+      <units>rpm</units>
+      <decimalpl>0</decimalpl>
+      <min>0.0</min>
+      <max>8000.0</max>
+      <MATH equation="X*0.25"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x110" flags="0x0">
+    <title>Main Ignition Advance</title>
+    <description>Base spark advance vs. RPM (shared type=3 axis) and engine load.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <XDFAXIS id="x">
+      <indexcount>4</indexcount>
+      <embedinfo type="3" linkobjid="0x100" />
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <EMBEDDEDDATA mmedaddress="0x00A0" mmedelementsizebits="8" />
+      <units>%</units>
+      <indexcount>3</indexcount>
+      <min>0.0</min>
+      <max>100.0</max>
+      <MATH equation="X*0.5"><VAR id="X" /></MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x00B0" mmedelementsizebits="8" mmedtypeflags="0x01" mmedrowcount="3" mmedcolcount="4" />
+      <units>deg BTDC</units>
+      <min>-15.0</min>
+      <max>45.0</max>
+      <MATH equation="X*0.75"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x120" flags="0x0">
+    <title>Boost Target</title>
+    <description>Manifold pressure target with a descending-order (INDEX_DECR) RPM axis.</description>
+    <CATEGORYMEM index="0" category="1" />
+    <XDFAXIS id="x">
+      <EMBEDDEDDATA mmedaddress="0x0100" mmedelementsizebits="8" mmedmajorstridebits="-8" />
+      <units>rpm</units>
+      <indexcount>4</indexcount>
+      <min>0.0</min>
+      <max>7000.0</max>
+      <MATH equation="X*25"><VAR id="X" /></MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x0110" mmedelementsizebits="16" mmedtypeflags="0x02" mmedrowcount="1" mmedcolcount="4" />
+      <units>kPa</units>
+      <min>100.0</min>
+      <max>250.0</max>
+      <MATH equation="X*0.1"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x130" flags="0x0">
+    <title>Gear Torque Limit</title>
+    <description>Per-gear torque cap using text axis labels (emitted as FIX_AXIS, labels preserved in report).</description>
+    <CATEGORYMEM index="0" category="3" />
+    <XDFAXIS id="y">
+      <indexcount>3</indexcount>
+      <units>gear</units>
+      <LABEL index="0" value="1st" />
+      <LABEL index="1" value="2nd" />
+      <LABEL index="2" value="3rd" />
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x0140" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" />
+      <units>Nm</units>
+      <min>0.0</min>
+      <max>500.0</max>
+      <MATH equation="X*2"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFPATCH uniqueid="0x200">
+    <title>Launch Control Soft Cut</title>
+    <description>Example patch entry preserved in the conversion report (no native A2L equivalent).</description>
+    <CATEGORYMEM index="0" category="3" />
+    <XDFPATCHENTRY name="Enable soft cut" address="0x0200" datasize="2" patchdata="55AA" basedata="FFFF" />
+  </XDFPATCH>
+</XDFFORMAT>

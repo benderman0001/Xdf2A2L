@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local demo / conversion scratch outputs
+*.a2l
+*.report.txt
+*.import.tsv
+scratch/
+
+# Ghidra local project artifacts
+*.gpr
+*.rep/
+*.lock
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
