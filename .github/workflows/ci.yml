@@ -11,20 +11,52 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 3.9 is not in the matrix because GitHub's ubuntu runners (26.04)
-        # no longer provide Python 3.9 via actions/setup-python (3.9 hit EOL
-        # in Oct 2025) — a 3.9 job fails at the setup step. The package still
-        # declares requires-python >=3.9 (the code uses no 3.10-only syntax);
-        # that floor is simply not CI-verifiable on current runners.
+        # 3.9 is deliberately not in this matrix; it is covered by the
+        # dedicated test-py39 job below. The ubuntu-latest (26.04) runner
+        # image no longer provides Python 3.9 via actions/setup-python
+        # (3.9 hit EOL in Oct 2025 and the python-versions manifest has no
+        # 26.04 build for it), so a 3.9 job here would fail at setup.
         python-version: ["3.10", "3.11", "3.12", "3.13"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run test suite
+        run: pytest -v
+
+      - name: Verify synthetic demonstration end-to-end
+        run: |
+          xdf2a2l convert examples/synthetic/demo_ecu.xdf \
+            --bin examples/synthetic/demo_ecu.bin \
+            -o /tmp/demo_ecu.a2l \
+            --report /tmp/demo_ecu.report.txt
+          xdf2a2l verify examples/synthetic/demo_ecu.xdf /tmp/demo_ecu.a2l \
+            --bin examples/synthetic/demo_ecu.bin
+
+  # Dedicated floor check: the package declares requires-python >=3.9 and 3.9
+  # compatibility is kept. Pinned to ubuntu-24.04 because that is the runner
+  # image for which actions/setup-python still provides Python 3.9 (3.9.25
+  # ships 24.04 builds; no 26.04 builds exist).
+  test-py39:
+    name: test (3.9)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python 3.9
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.9"
 
       - name: Install package and dev dependencies
         run: |
