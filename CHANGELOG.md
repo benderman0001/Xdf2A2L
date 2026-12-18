@@ -50,3 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and word-boundary mask verification in the read-back check.
 - **Reproducible synthetic demo (`examples/synthetic/`)**: self-contained 1 KB
   synthetic ECU binary and XDF requiring zero proprietary firmware.
+- **Beginner-friendly user guide (`NEW-USER-GUIDE.md`)**: companion to the
+  technical README — installation, conversion, strict verification, and the
+  Ghidra import walked through step by step, with a worked example, a
+  glossary, and troubleshooting; linked from the README.

@@ -8,6 +8,8 @@ Community ECU definitions are commonly maintained as TunerPro `.xdf` files, whil
 
 > **Provenance & Safety.** A converted A2L is mechanically derived from a community-created XDF. It is **not** manufacturer-original calibration data and has **not** been independently verified against OEM records. Always inspect the conversion report and cross-check critical tables before flashing any ECU.
 
+> **New to XDFs and A2L?** Start with [`NEW-USER-GUIDE.md`](NEW-USER-GUIDE.md) — a beginner-friendly companion to this technical README. It walks through installation, conversion, strict verification, and the Ghidra import step by step, with a worked example and troubleshooting — no proprietary firmware required.
+
 ---
 
 ## 60-Second Quickstart (No Proprietary Firmware Required)
@@ -159,6 +161,7 @@ examples/synthetic/    Self-contained 1 KB synthetic ECU demo (no proprietary fi
 tests/                 Unit, regression, release-hardening, synthetic-demo, and optional real-world tests
 docs/SURVEY.md         Pre-build format & prior-art survey
 docs/FLAGS.md          Boolean-flag (XDFFLAG) ASAP2 representation guide + manual workarounds
+NEW-USER-GUIDE.md      Beginner-friendly companion guide (install → convert → verify → Ghidra)
 THIRD_PARTY_NOTICES.md Upstream community attributions and license boundaries
 ```
 
